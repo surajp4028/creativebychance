@@ -39,6 +39,10 @@ The agency installation and print suite are original visualisations produced for
 4. In phpMyAdmin select the new, empty database and import `database/creative-by-chance.mysql.sql` once. It contains the current portfolio, settings, media paths and the admin password hash. The image and video files come with the hosting package. On a database already containing studio records the export skips its data inserts.
 5. Open the home page and sign in at `/admin/` using the separately supplied studio admin credentials.
 
+### Git deployment directly into public_html
+
+If the hosting panel clones this repository into the domain’s existing `public_html`, keep the repository’s root `.htaccess` alongside `app/` and `public/`. On Apache-compatible hosting with rewrite support it serves the homepage from `public/index.php`, keeps normal project URLs and blocks HTTP access to private project directories. Keep the hosting database configuration in `config/database.php`. An existing installation can deploy this routing file independently.
+
 ### Later releases
 
 Upload the updated application files, keeping the live `config/database.php` and `public_html/uploads/`. The first database request runs pending numbered schema migrations under a database lock. The ledger `cbc_schema_migrations` records each completed step. Later requests check the ledger. The upgrade path preserves existing CMS content and runs independently of the initial SQL import.

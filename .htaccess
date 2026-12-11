@@ -1,0 +1,23 @@
+# Git deployments where the repository itself sits inside public_html.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Preserve the hosting provider's HTTP domain-validation files.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^\.well-known/(?:acme-challenge|pki-validation)/[A-Za-z0-9_.-]+$ - [END]
+
+    # Only the public application and its media should be served.
+    RewriteRule (^|/)\. - [F]
+    RewriteRule ^(?:app|bin|config|database|storage|previews|public)(?:/|$) - [F,NC]
+    RewriteRule \.(?:zip|sql|sqlite|md)$ - [F,NC]
+
+    RewriteRule ^admin$ /admin/ [R=301,L]
+    RewriteRule ^admin/(?:index\.php)?$ public/admin/index.php [END]
+    RewriteRule ^(robots\.txt|sitemap\.php)$ public/$1 [END]
+    RewriteRule ^((?:assets|uploads)/.+\.(?:css|js|woff2|jpg|jpeg|gif|png|webp|mp4|webm|vtt))$ public/$1 [END,NC]
+    RewriteRule ^((?:index|service|services|project|work|contact|studio|motion|toolkit|lab|search)\.php)$ public/$1 [END]
+    RewriteRule ^ public/index.php [END]
+</IfModule>
