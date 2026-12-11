@@ -5,3 +5,9 @@
 .DS_Store
 
 /config/database.php
+.env
+.env.*
+!.env.example
+/database/*.sql
+/database/*.sql.gz
+/creative-by-chance-hosting*.zip
