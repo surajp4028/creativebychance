@@ -4,6 +4,7 @@ declare(strict_types=1);
 const ROOT = __DIR__ . '/..';
 define('PUBLIC_ROOT', is_file(ROOT.'/public/index.php') ? ROOT.'/public' : ROOT.'/public_html');
 require_once __DIR__.'/schema.php';
+require_once __DIR__.'/brand-icons.php';
 
 function db(): PDO {
     static $db;

@@ -16,7 +16,7 @@
 
     RewriteRule ^admin$ /admin/ [R=301,L]
     RewriteRule ^admin/(?:index\.php)?$ public/admin/index.php [END]
-    RewriteRule ^(robots\.txt|sitemap\.php)$ public/$1 [END]
+    RewriteRule ^(favicon\.ico|robots\.txt|sitemap\.php)$ public/$1 [END]
     RewriteRule ^((?:assets|uploads)/.+\.(?:css|js|woff2|jpg|jpeg|gif|png|webp|mp4|webm|vtt))$ public/$1 [END,NC]
     RewriteRule ^((?:index|service|services|project|work|contact|studio|motion|toolkit|lab|search)\.php)$ public/$1 [END]
     RewriteRule ^ public/index.php [END]

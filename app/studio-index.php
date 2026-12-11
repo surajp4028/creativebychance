@@ -45,5 +45,5 @@ function studio_index_panel(string $phrase,string $scope): void {
     $matches=studio_index_results($phrase,$scope); ?>
 <p class="index-count" role="status"><?=count($matches)?> <?=count($matches)===1?'result':'results'?><?=$phrase!==''?' for “'.h($phrase).'”':''?></p>
 <?php if (!$matches): ?><p>Try a format such as <a href="/search?q=poster">poster</a>, a platform such as <a href="/search?q=Shopify">Shopify</a>, or a project name.</p><?php endif ?>
-<div class="index-results"><?php foreach($matches as $r): ?><a href="<?=h($r['href'])?>"><?php if($r['image']): ?><?php cover_image($r['image'],'','74px'); ?><?php else: ?><span class="index-symbol" aria-hidden="true"><?=icon('pen')?></span><?php endif ?><div><small><?=h($r['group'].' / '.$r['category'])?></small><strong><?=h($r['title'])?></strong></div><span aria-hidden="true">↗</span></a><?php endforeach ?></div>
+<div class="index-results"><?php foreach($matches as $r): ?><a href="<?=h($r['href'])?>"><?php if($r['image']): ?><?php cover_image($r['image'],'','74px'); ?><?php else: ?><span class="index-symbol" aria-hidden="true"><?=icon('pen')?></span><?php endif ?><div><small><?=h($r['group'].' / '.$r['category'])?></small><strong><?=h($r['title'])?></strong></div><span aria-hidden="true"><?=icon('arrow-up-right')?></span></a><?php endforeach ?></div>
 <?php }

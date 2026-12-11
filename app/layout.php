@@ -1,23 +1,6 @@
 <?php
 require_once __DIR__ . '/studio-navigation.php';
 require_once __DIR__ . '/studio-sections.php';
-function icon(string $name): string {
-    $shapes = [
-        'play'=>'<path d="m8 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
-        'spark'=>'<path d="M12 1c1.4 7.1 3.8 9.5 11 11-7.2 1.5-9.6 3.9-11 11C10.5 15.9 8.1 13.5 1 12 8.1 10.5 10.5 8.1 12 1Z" fill="currentColor" stroke="none"/>',
-        'grid'=>'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-        'chat'=>'<path d="M4 4h16v12H9l-5 4z"/>',
-        'pen'=>'<path d="m3 21 3-8L16 3l5 5-10 10-8 3Zm3-8 5 5M14 5l5 5"/>',
-        'print'=>'<path d="M7 8V3h10v5M7 17H3V9h18v8h-4"/><path d="M7 14h10v7H7z"/>',
-        'web'=>'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h1"/>',
-        'social'=>'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/>',
-        'motion'=>'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/>',
-        'search'=>'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
-        'menu'=>'<path d="M3 8h18M3 16h18"/>',
-        'enlarge'=>'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
-    ];
-    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' . $shapes[$name] . '</svg>';
-}
 function group_services(array $services): array {
     $result = [];
     foreach ($services as $service) $result[$service['category'] ?: 'Agency services'][] = $service;
@@ -66,7 +49,7 @@ function page_start(array $s, string $title, string $description='', string $soc
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?=h($shareTitle)?>">
 <meta name="twitter:description" content="<?=h($shareDescription)?>"><meta name="twitter:image" content="<?=h($shareImage)?>"><meta name="twitter:image:alt" content="Creative by Chance studio logo">
 <?php if (request_path()==='/'): ?><link rel="preload" as="image" href="/assets/agency-hero.webp" fetchpriority="high"><?php endif ?>
-<?php if ($s['favicon']): ?><link rel="icon" href="<?=h($s['favicon'])?>"><?php endif ?>
+<?php studio_favicons($s); ?>
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/agency.css"><link rel="stylesheet" href="/assets/graphic.css"><link rel="stylesheet" href="/assets/cinema.css"><script src="/assets/graphic.js" defer></script><script src="/assets/site.js" defer></script></head><body>
 <div class="studio-intro" aria-hidden="true"><img src="<?=h($s['logo_dark'] ?: '/assets/brand/logo-white.png')?>" alt=""><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
