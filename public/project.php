@@ -4,7 +4,7 @@ require ROOT . '/app/layout.php';
 $s=settings();
 $p=isset($routeEntry) ? $routeEntry : query("SELECT * FROM entries WHERE id=? AND kind='projects' AND published=1",[(int)($_GET['id'] ?? 0)])->fetch();
 if (!$p) http_response_code(404);
-page_start($s,$p['title'] ?? 'Project unavailable',$p['description'] ?? '',$p['image'] ?? ''); ?>
+page_start($s,$p['title'] ?? 'Project unavailable',$p['description'] ?? ''); ?>
 <main id="main"><?php if (!$p): ?><?php missing_page('Project unavailable'); ?><?php else:
 $isCreative=creative_project($p);
 $archive=$isCreative ? '/work' : '/work?collection=web';

@@ -17,8 +17,8 @@ function studio_marquee(array $quotes, string $label='Studio notes'): void {
     $strip = $quotes;
     while (count($strip) < 4) $strip = array_merge($strip, $quotes);
     ?>
-<section class="quote-marquee <?=$testimonials?'testimonial-rail':'studio-rail'?>" aria-label="<?=h($label)?>" data-marquee>
-<div class="wrap marquee-head"><span class="eyebrow"><?=icon($testimonials?'chat':'pen')?> <?=h($label)?></span><button type="button" class="rail-toggle" hidden aria-pressed="false">Pause scroll</button></div>
+<section <?=$testimonials?'id="reviews"':''?> class="quote-marquee <?=$testimonials?'testimonial-rail':'studio-rail'?>" aria-label="<?=h($label)?>" data-marquee>
+<div class="wrap marquee-head"><div><span class="eyebrow"><?=icon($testimonials?'chat':'pen')?> <?=h($label)?></span><?php if ($testimonials): ?><h2>Reviews</h2><?php endif ?></div><button type="button" class="rail-toggle" hidden aria-pressed="false">Pause scroll</button></div>
 <div class="marquee-window" tabindex="0" aria-label="Scrollable quotes"><div class="quote-track"><?php for ($copy=0;$copy<2;$copy++): ?><div class="quote-set" <?=$copy?'aria-hidden="true"':''?>><?php foreach ($strip as $i=>$q): ?><figure <?=$i>=count($quotes)?'aria-hidden="true"':''?>><blockquote>“<?=h($q['description'])?>”</blockquote><figcaption><?=h(implode(' · ',array_filter([$q['title'],$q['category'] ?? ''])))?></figcaption></figure><?php endforeach ?></div><?php endfor ?></div></div></section>
 <?php }
 function studio_notes(): array {

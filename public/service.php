@@ -4,7 +4,7 @@ require ROOT . '/app/layout.php';
 $s=settings();
 $item=isset($routeEntry) ? $routeEntry : query("SELECT * FROM entries WHERE kind='services' AND id=? AND published=1",[(int)($_GET['id'] ?? 0)])->fetch();
 if (!$item) http_response_code(404);
-page_start($s,$item['title'] ?? 'Service unavailable',$item['description'] ?? '',$item ? practice_art($item['category']) : ''); ?>
+page_start($s,$item['title'] ?? 'Service unavailable',$item['description'] ?? ''); ?>
 <main id="main"><?php if (!$item): ?><?php missing_page('Service unavailable'); ?><?php else: ?>
 <section class="inside-intro service-hero"><div class="wrap"><div><a class="crumb" href="<?=practice_url($item['category'])?>"><?=h($item['category'])?></a><h1><?=h($item['title'])?></h1><p><?=nl2br(h($item['description']))?></p><a class="button primary" href="/contact?service=<?=rawurlencode($item['slug'])?>">Discuss this service</a></div><img src="<?=practice_art($item['category'])?>" alt="" fetchpriority="high"></div></section>
 <section class="section wrap service-brief"><div><div class="eyebrow"><?=icon('grid')?> Project scope</div><h2>What’s <em>included.</em></h2></div><div class="deliverables"><?php foreach (array_filter(explode("\n",(string)($item['deliverables'] ?? ''))) as $line): ?><div><?=icon('spark')?> <?=h($line)?></div><?php endforeach ?><p>We confirm the scope, formats and handover with you before production begins.</p></div></section>

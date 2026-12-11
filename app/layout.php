@@ -19,7 +19,11 @@ function practice_summary(string $name): string {
         'Digital growth'=>'Campaign creative, search visibility and performance reporting.',
     ][$name] ?? 'Explore the services in this practice.';
 }
-function page_start(array $s, string $title, string $description='', string $socialImage=''): void {
+function layout_asset(string $file): string {
+    $path = '/assets/'.$file;
+    return $path.'?v='.filemtime(PUBLIC_ROOT.$path);
+}
+function page_start(array $s, string $title, string $description=''): void {
     $pageDescriptions = [
         '/services'=>'Browse graphic design, print, social media, motion, website and commerce services. Each brief lists its deliverables and production notes.',
         '/work'=>'Explore brand identity, print, social creative and website projects from the '.$s['site_name'].' portfolio.',
@@ -30,7 +34,7 @@ function page_start(array $s, string $title, string $description='', string $soc
         '/lab'=>'Create a typographic poster from a studio edition, customise the lettering and export your design as a PNG.',
     ];
     $description = $description ?: ($pageDescriptions[request_path()] ?? $s['site_name'].' designs brand identities, printed matter, campaigns, websites and motion for brands across print and digital.');
-    $shareTitle = $title.' · '.$s['site_name'];
+    $shareTitle = request_path()==='/' ? $s['site_name'].' · Graphic Design Studio' : $title.' · '.$s['site_name'];
     $shareDescription = mb_strimwidth(strip_tags($description),0,165,'…');
     $shareImage = site_origin().'/assets/brand/social-preview.png';
     $canonical = site_origin().request_path();
@@ -45,13 +49,37 @@ function page_start(array $s, string $title, string $description='', string $soc
 <meta property="og:title" content="<?=h($shareTitle)?>"><meta property="og:description" content="<?=h($shareDescription)?>">
 <meta property="og:image" content="<?=h($shareImage)?>"><meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Creative by Chance studio logo">
-<?php if ($socialImage): ?><meta property="og:image" content="<?=h(site_origin().$socialImage)?>"><meta property="og:image:alt" content="<?=h($title)?>"><?php endif ?>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?=h($shareTitle)?>">
 <meta name="twitter:description" content="<?=h($shareDescription)?>"><meta name="twitter:image" content="<?=h($shareImage)?>"><meta name="twitter:image:alt" content="Creative by Chance studio logo">
 <?php if (request_path()==='/'): ?><link rel="preload" as="image" href="/assets/agency-hero.webp" fetchpriority="high"><?php endif ?>
 <?php studio_favicons($s); ?>
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/agency.css"><link rel="stylesheet" href="/assets/graphic.css"><link rel="stylesheet" href="/assets/cinema.css"><script src="/assets/graphic.js" defer></script><script src="/assets/site.js" defer></script></head><body>
-<div class="studio-intro" aria-hidden="true"><img src="<?=h($s['logo_dark'] ?: '/assets/brand/logo-white.png')?>" alt=""><i></i></div>
+<style>
+.studio-splash[hidden]{display:none!important}
+.studio-splash{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#38244c,#16101e 72%);pointer-events:none;color:#eadcf6}
+.studio-splash img{width:min(64vw,340px);height:64px;object-fit:contain}
+.studio-splash small{font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.studio-splash i{width:min(42vw,180px);height:2px;background:#634e74;overflow:hidden}
+.studio-splash i::after{content:"";display:block;height:100%;background:#e5caff;transform-origin:left;animation:splash-line 1s ease-out both}
+.studio-splash.is-ready{animation:splash-exit .28s ease forwards}
+@keyframes splash-line{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@keyframes splash-exit{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.studio-splash{display:none!important}}
+</style>
+<link rel="stylesheet" href="<?=h(layout_asset('site.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('agency.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('graphic.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('cinema.css'))?>"><script src="<?=h(layout_asset('graphic.js'))?>" defer></script><script src="<?=h(layout_asset('site.js'))?>" defer></script></head><body>
+<div class="studio-splash" hidden aria-hidden="true"><img src="<?=h($s['logo_dark'] ?: '/assets/brand/logo-white.png')?>" alt=""><i></i><small>Loading studio</small></div>
+<script>
+(() => {
+    const splash = document.currentScript.previousElementSibling;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || getComputedStyle(splash).position !== 'fixed') return;
+    const start = performance.now();
+    splash.hidden = false;
+    const finish = () => setTimeout(() => splash.classList.add('is-ready'), Math.max(0, 850 - (performance.now() - start)));
+    window.addEventListener('load', finish, {once:true});
+    splash.addEventListener('animationend', e => {if (e.animationName === 'splash-exit') splash.remove();});
+    setTimeout(() => splash.remove(), 2300);
+    window.addEventListener('pagehide', () => splash.remove(), {once:true});
+})();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <?php studio_header($s); }
 function page_end(array $s): void {
