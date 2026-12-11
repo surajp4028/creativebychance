@@ -168,3 +168,13 @@ details[data-expanding] {overflow:hidden}
 .wall-track.single-piece {grid-auto-columns:100%}
 @media(min-width:701px){.single-piece .wall-piece {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,1fr)}.single-piece .wall-art {aspect-ratio:1.8}.single-piece .wall-caption {padding:clamp(18px,3vw,48px)}}
 .wall-source {display:inline-block;margin-top:10px;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+
+.studio-intro {display:none}
+@media (prefers-reduced-motion:no-preference) {
+    .studio-intro {position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:22px;background:#1c1525;pointer-events:none;animation:intro-exit .32s ease 1.2s both}
+    .studio-intro.is-ready {animation-delay:.28s}
+    .studio-intro img {width:min(52vw,290px);height:64px;object-fit:contain}
+    .studio-intro i {width:58px;height:2px;background:#d5b6ff;transform-origin:left;animation:intro-line .45s ease-out both}
+    @keyframes intro-exit {from {opacity:1} to {opacity:0;visibility:hidden}}
+    @keyframes intro-line {from {transform:scaleX(.08)} to {transform:scaleX(1)}}
+}

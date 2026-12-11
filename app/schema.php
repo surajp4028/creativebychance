@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/studio-defaults.php';
+
 // The initial hosting schema is also used to write portable MySQL snapshots.
 function studio_tables(bool $mysql): array {
     $id = $mysql ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
@@ -34,7 +36,7 @@ function migrate_studio_baseline(PDO $db, bool $mysql): void {
 }
 function migrate_studio(PDO $db): void {
     // Append a new numbered, retryable step for each release that changes the schema.
-    $steps = [1=>'migrate_studio_baseline'];
+    $steps = [1=>'migrate_studio_baseline', 2=>'update_studio_contact'];
     $mysql = $db->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql';
     try {
         $applied = $db->query('SELECT version FROM cbc_schema_migrations')->fetchAll(PDO::FETCH_COLUMN);
@@ -55,6 +57,8 @@ function migrate_studio(PDO $db): void {
         $db->exec('CREATE TABLE IF NOT EXISTS cbc_schema_migrations (version INTEGER PRIMARY KEY)'.studio_table_suffix($mysql));
         $applied = $db->query('SELECT version FROM cbc_schema_migrations')->fetchAll(PDO::FETCH_COLUMN);
         foreach (array_diff_key($steps,array_flip($applied)) as $version=>$step) {
+            // A hosting request can arrive before the first SQL import.
+            if ($version===2 && !$db->query("SELECT COUNT(*) FROM settings WHERE setting_key='site_name'")->fetchColumn()) break;
             $step($db,$mysql);
             $db->prepare('INSERT INTO cbc_schema_migrations (version) VALUES (?)')->execute([$version]);
         }

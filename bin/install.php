@@ -22,7 +22,7 @@ $services = [
 ];
 db()->beginTransaction();
 try {
-    foreach (['whatsapp'=>'','site_name'=>'Creative by Chance','email'=>'','phone'=>'','logo_dark'=>'/assets/brand/logo-white.png','logo_light'=>'/assets/brand/logo-purple.png','favicon'=>'/assets/brand/mark.png','behance'=>'https://www.behance.net/aashuthedesigner'] as $key=>$value)
+    foreach (['whatsapp'=>STUDIO_WHATSAPP,'site_name'=>'Creative by Chance','email'=>'','phone'=>'','logo_dark'=>'/assets/brand/logo-white.png','logo_light'=>'/assets/brand/logo-purple.png','favicon'=>'/assets/brand/mark.png','behance'=>''] as $key=>$value)
         query('INSERT INTO settings (setting_key,value) VALUES (?,?)',[$key,$value]);
     foreach ($projects as $i=>$p) {
         $assets[$p['image']] = $p['title'];
@@ -38,5 +38,6 @@ try {
     install_design_edition();
     backfill_slugs();
     db()->commit();
+    migrate_studio(db());
     echo "Studio database ready. Open /admin/ on localhost to create your account.\n";
 } catch (Throwable $e) {if(db()->inTransaction()) db()->rollBack(); throw $e;}

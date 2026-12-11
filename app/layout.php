@@ -47,6 +47,9 @@ function page_start(array $s, string $title, string $description='', string $soc
         '/lab'=>'Create a typographic poster from a studio edition, customise the lettering and export your design as a PNG.',
     ];
     $description = $description ?: ($pageDescriptions[request_path()] ?? $s['site_name'].' designs brand identities, printed matter, campaigns, websites and motion for brands across print and digital.');
+    $shareTitle = $title.' · '.$s['site_name'];
+    $shareDescription = mb_strimwidth(strip_tags($description),0,165,'…');
+    $shareImage = site_origin().'/assets/brand/social-preview.png';
     $canonical = site_origin().request_path();
     $filters = array_intersect_key($_GET, array_flip(['practice','collection','category','page','edition']));
     if ($filters) $canonical .= '?'.http_build_query($filters);
@@ -55,11 +58,17 @@ function page_start(array $s, string $title, string $description='', string $soc
 <title><?=h($title)?> · <?=h($s['site_name'])?></title><meta name="description" content="<?=h(mb_strimwidth(strip_tags($description),0,165,'…'))?>">
 <?php if (!empty($_GET['q'])): ?><meta name="robots" content="noindex,follow"><?php endif ?>
 <?php if (http_response_code() !== 404): ?><link rel="canonical" href="<?=h($canonical)?>"><meta property="og:url" content="<?=h($canonical)?>"><?php endif ?>
-<meta property="og:type" content="website"><meta property="og:site_name" content="<?=h($s['site_name'])?>"><meta property="og:image" content="<?=h(site_origin().($socialImage ?: '/assets/agency-hero.webp'))?>"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="<?=h($title.' · '.$s['site_name'])?>"><meta property="og:description" content="<?=h($description)?>">
+<meta property="og:type" content="website"><meta property="og:site_name" content="<?=h($s['site_name'])?>">
+<meta property="og:title" content="<?=h($shareTitle)?>"><meta property="og:description" content="<?=h($shareDescription)?>">
+<meta property="og:image" content="<?=h($shareImage)?>"><meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Creative by Chance studio logo">
+<?php if ($socialImage): ?><meta property="og:image" content="<?=h(site_origin().$socialImage)?>"><meta property="og:image:alt" content="<?=h($title)?>"><?php endif ?>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?=h($shareTitle)?>">
+<meta name="twitter:description" content="<?=h($shareDescription)?>"><meta name="twitter:image" content="<?=h($shareImage)?>"><meta name="twitter:image:alt" content="Creative by Chance studio logo">
 <?php if (request_path()==='/'): ?><link rel="preload" as="image" href="/assets/agency-hero.webp" fetchpriority="high"><?php endif ?>
 <?php if ($s['favicon']): ?><link rel="icon" href="<?=h($s['favicon'])?>"><?php endif ?>
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/agency.css"><link rel="stylesheet" href="/assets/graphic.css"><link rel="stylesheet" href="/assets/cinema.css"><script src="/assets/graphic.js" defer></script><script src="/assets/site.js" defer></script></head><body>
+<div class="studio-intro" aria-hidden="true"><img src="<?=h($s['logo_dark'] ?: '/assets/brand/logo-white.png')?>" alt=""><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <?php studio_header($s); }
 function page_end(array $s): void {

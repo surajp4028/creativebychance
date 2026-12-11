@@ -10,14 +10,15 @@ function studio_milestones(): array {
 function milestone_section(): void { ?>
 <section id="milestones" class="milestone-section section"><div class="wrap milestone-layout"><div><div class="eyebrow"><?=icon('grid')?> Project milestones</div><h2>From concept<br>to <em>handover.</em></h2><p>Four decisions carry a project from the first direction to its final files.</p></div><div class="milestone-list"><?php foreach(studio_milestones() as $index=>[$phase,$title,$body,$output,$art]): ?><details name="project-milestones" <?=$index===0?'open':''?>><summary><small><?=sprintf('%02d',$index+1)?></small><span><?=h($phase)?></span><i aria-hidden="true"></i></summary><div class="milestone-detail"><img loading="lazy" src="/assets/art/<?=h($art)?>.webp" alt=""><div><h3><?=h($title)?></h3><p><?=h($body)?></p><strong><?=h($output)?></strong></div></div></details><?php endforeach ?></div></div></section>
 <?php }
-function studio_marquee(array $quotes, bool $testimonials=false): void {
+function studio_marquee(array $quotes, string $label='Studio notes'): void {
     if (!$quotes) return;
+    $testimonials = $label !== 'Studio notes';
     // Each repeated strip must cover a wide screen even with a single published quote.
     $strip = $quotes;
     while (count($strip) < 4) $strip = array_merge($strip, $quotes);
     ?>
-<section class="quote-marquee <?=$testimonials?'testimonial-rail':'studio-rail'?>" aria-label="<?=$testimonials?'Client testimonials':'Studio notes'?>" data-marquee>
-<div class="wrap marquee-head"><span class="eyebrow"><?=icon($testimonials?'chat':'pen')?> <?=$testimonials?'Client testimonials':'Studio notes'?></span><button type="button" class="rail-toggle" hidden aria-pressed="false">Pause scroll</button></div>
+<section class="quote-marquee <?=$testimonials?'testimonial-rail':'studio-rail'?>" aria-label="<?=h($label)?>" data-marquee>
+<div class="wrap marquee-head"><span class="eyebrow"><?=icon($testimonials?'chat':'pen')?> <?=h($label)?></span><button type="button" class="rail-toggle" hidden aria-pressed="false">Pause scroll</button></div>
 <div class="marquee-window" tabindex="0" aria-label="Scrollable quotes"><div class="quote-track"><?php for ($copy=0;$copy<2;$copy++): ?><div class="quote-set" <?=$copy?'aria-hidden="true"':''?>><?php foreach ($strip as $i=>$q): ?><figure <?=$i>=count($quotes)?'aria-hidden="true"':''?>><blockquote>“<?=h($q['description'])?>”</blockquote><figcaption><?=h(implode(' · ',array_filter([$q['title'],$q['category'] ?? ''])))?></figcaption></figure><?php endforeach ?></div><?php endfor ?></div></div></section>
 <?php }
 function studio_notes(): array {

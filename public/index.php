@@ -13,6 +13,7 @@ $creative = array_values(array_filter($projects,'creative_project'));
 $byTitle = array_column($services,null,'title');
 $skills = require ROOT . '/app/studio-tools.php';
 $quotes = collection('testimonials');
+$clientQuotes = array_filter($quotes, fn($quote) => $quote['title'] !== SAMPLE_TESTIMONIAL_NAME);
 $steps = collection('process');
 $faqs = collection('faqs');
 require ROOT . '/app/enquiry.php';
@@ -36,7 +37,7 @@ page_start($s,'Brand, digital & production agency'); ?>
 <div class="project-deck" tabindex="0" aria-label="Featured website projects"><?php foreach (array_slice($web,0,6) as $p): ?><article class="deck-slide"><div class="browser-mock"><div class="browser-chrome"><i></i><i></i><i></i><span><?=h(parse_url($p['url'],PHP_URL_HOST))?></span></div><img loading="lazy" src="<?=h($p['image'])?>" alt="<?=h($p['title'])?> website"></div><div><span class="eyebrow"><?=h($p['category'])?></span><h3><?=h($p['title'])?></h3><p><?=h($p['description'])?></p><a class="outline" href="<?=entry_url($p,'projects')?>">View project</a></div></article><?php endforeach ?></div></div></section><?php endif ?>
 <section id="studio" class="studio"><div class="wrap studio-inner"><div class="eyebrow"><?=icon('spark')?> Agency approach</div><div><h2>One identity.<br><em>Every medium.</em></h2><p>Our work connects the identity on a business card with the experience of a website and the rhythm of a campaign. The details change with the medium. The brand stays recognisable.</p><a class="outline" href="/studio">Inside the agency</a></div></div></section>
 <?php if ($steps): ?><section id="process" class="section wrap"><div class="eyebrow"><?=icon('pen')?> Our process</div><h2>From brief <em>to launch.</em></h2><div class="process-grid"><?php foreach ($steps as $i=>$step): ?><article><span class="step-num"><?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?></span><h3><?=h($step['title'])?></h3><p><?=h($step['description'])?></p></article><?php endforeach ?></div></section><?php endif ?>
-<?php milestone_section(); if ($quotes) studio_marquee($quotes, true); ?>
+<?php milestone_section(); if ($quotes) studio_marquee(array_values($clientQuotes ?: $quotes), $clientQuotes ? 'Client testimonials' : 'Sample testimonials'); ?>
 <?php if ($faqs): ?><section class="faq-section"><div class="wrap split"><div><div class="eyebrow"><?=icon('chat')?> Project planning</div><h2>Common <em>questions.</em></h2></div><div class="service-list"><?php foreach ($faqs as $q): ?><details><summary><?=h($q['title'])?><span class="plus" aria-hidden="true"></span></summary><p><?=h($q['description'])?></p></details><?php endforeach ?></div></div></section><?php endif ?>
 <?php require ROOT . '/app/brief.php'; ?></main>
 <?php page_end($s); ?>

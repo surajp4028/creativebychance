@@ -1,3 +1,12 @@
+const pageIntro = document.querySelector('.studio-intro');
+if (pageIntro) {
+    const finishIntro = () => pageIntro.classList.add('is-ready');
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finishIntro, {once:true});
+    else finishIntro();
+    pageIntro.addEventListener('animationend', event => {
+        if (event.animationName === 'intro-exit') pageIntro.remove();
+    });
+}
 const motionPreference = matchMedia('(prefers-reduced-motion:reduce)');
 const hero = document.querySelector('.hero-scene');
 const pageMast = document.querySelector('.studio-mast');

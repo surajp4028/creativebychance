@@ -29,7 +29,7 @@ The homepage links to the capabilities directory, individual service pages, proj
 
 Project pages include a full-screen preview, a detail crop and the next project. The design lab renders editable posters locally and exports PNG files. The screening room includes a ten-second identity film, three eight-second studio films and the 18-second silent portfolio montage. The montage has English captions. The toolkit includes production notes and source links.
 
-The agency installation and print suite are original visualisations produced for this website. The website portfolio covers are captures of sites in the supplied Gaurav Kumar portfolio. The Behance profile is linked from the footer.
+The agency installation and print suite are original visualisations produced for this website. The website portfolio covers are captures of sites in the supplied Gaurav Kumar portfolio.
 
 ## Shared hosting with MySQL or MariaDB
 
@@ -53,4 +53,4 @@ When introducing a schema change, add a numbered, retryable step in `app/schema.
 
 Services use `/services/{slug}` and projects use `/work/{slug}`. The installer backfills existing records. New records receive permanent slugs and a title change preserves the published address. Legacy numeric project and service links send a permanent redirect. The XML sitemap is available at `/sitemap.php`. Set `CBC_SITE_URL` to the public HTTPS origin for production canonical and sharing links. Apache uses the rewrite file in `public/`. Other production servers should send non-file page requests to `public/index.php`.
 
-Set the WhatsApp business number, including country code, in admin Site settings to open a direct chat. With an empty number the button opens WhatsApp sharing. Published client testimonials populate the moving testimonial strip. Original studio notes appear under their own label. The contact form saves optional company, timeline and budget details alongside the enquiry in the local inbox.
+Set the WhatsApp business number, including country code, in admin Site settings to open a direct chat. With an empty number the button opens WhatsApp sharing. The homepage shows three labelled example testimonials until a client testimonial with a client name is published in the admin. Original studio notes appear under their own label. The contact form saves optional company, timeline and budget details alongside the enquiry in the local inbox.
