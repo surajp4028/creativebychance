@@ -54,3 +54,7 @@ When introducing a schema change, add a numbered, retryable step in `app/schema.
 Services use `/services/{slug}` and projects use `/work/{slug}`. The installer backfills existing records. New records receive permanent slugs and a title change preserves the published address. Legacy numeric project and service links send a permanent redirect. The XML sitemap is available at `/sitemap.php`. Set `CBC_SITE_URL` to the public HTTPS origin for production canonical and sharing links. Apache uses the rewrite file in `public/`. Other production servers should send non-file page requests to `public/index.php`.
 
 Set the WhatsApp business number, including country code, in admin Site settings to open a direct chat. With an empty number the button opens WhatsApp sharing. The homepage shows three labelled example testimonials until a client testimonial with a client name is published in the admin. Original studio notes appear under their own label. The contact form saves optional company, timeline and budget details alongside the enquiry in the local inbox.
+
+### Brand typography
+
+The site and admin use Roc Grotesk when its webfonts are available. For hosting, put licensed WOFF2 files named `regular.woff2`, `medium.woff2` and `bold.woff2` in `public/assets/fonts/roc-grotesk/` (or `public_html/assets/fonts/roc-grotesk/` in the hosting bundle). These private files are excluded from Git. Without them the site uses the bundled Geist fallback. Localhost can preview the supplied personal-use OTF demo from `assets/fonts/roc-demo/`.

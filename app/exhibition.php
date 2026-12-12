@@ -14,6 +14,7 @@ function exhibition(array $projects, array $settings): void {
         $group = wall_category($p);
         $brief = '/contact?project='.rawurlencode($p['slug']).'#contact';
         $credit = studio_study($p) ? 'Studio study' : '';
+        if (str_starts_with($p['image'], '/assets/work/portfolio/')) $credit = 'Portfolio selection';
         if ($p['image']==='/assets/work/studio-identity.webp') {
             $items[] = ['group'=>'Brand identity','title'=>'Creative by Chance wordmark','image'=>'/assets/brand/logo-purple.png','href'=>entry_url($p,'projects'),'brief'=>$brief,'credit'=>'Supplied brand artwork','logo'=>true];
         }

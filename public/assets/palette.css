@@ -1,15 +1,18 @@
-/* Sampled from the reference's rendered headings, white header, cards, CTA bands and footer. */
+/* Creative by Chance brand swatches. Surface tints use the same violet on white. */
 :root {
-    --brand-action: #7a42f7;
-    --brand-heading: #7b42f7;
-    --brand-band: #7a41f8;
-    --brand-link: #6c35de;
-    --brand-hover: #600ee4;
-    --brand-ink: #000229;
-    --brand-copy: #5f6368;
-    --brand-card: #e8dcfd;
-    --brand-wash: #f7f9fb;
-    --brand-paper: #fff;
-    --brand-footer: #000;
-    --brand-line: #e5e5e5;
+    --brand-violet: #6356EE;
+    --brand-purple: #1D128D;
+    --brand-paper: #FFFFFF;
+    --brand-action: var(--brand-violet);
+    --brand-heading: var(--brand-violet);
+    --brand-band: var(--brand-violet);
+    --brand-link: var(--brand-purple);
+    --brand-hover: var(--brand-purple);
+    --brand-ink: var(--brand-purple);
+    --brand-footer: var(--brand-purple);
+    --brand-copy: #494565;
+    --brand-card: #e7e6fc;
+    --brand-wash: #f7f7fe;
+    --brand-line: #dedcf2;
+    --brand-font: "Roc Grotesk", Geist, Arial, sans-serif;
 }

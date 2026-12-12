@@ -36,3 +36,20 @@ function icon(string $name): string {
     ];
     return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' . $shapes[$name] . '</svg>';
 }
+
+/** Prefer supplied licensed webfonts on hosting. Demo faces are for the local preview. */
+function studio_font_faces(): void {
+    $demo = local_setup();
+    $faces = [];
+    foreach (['regular'=>400,'medium'=>500,'bold'=>700] as $name=>$weight) {
+        $path = '/assets/fonts/roc-grotesk/'.$name.'.woff2';
+        $format = 'woff2';
+        if (!is_file(PUBLIC_ROOT.$path)) {
+            $path = '/assets/fonts/roc-demo/'.$name.'.otf';
+            if (!$demo || !is_file(PUBLIC_ROOT.$path)) continue;
+            $format = 'opentype';
+        }
+        $faces[] = "@font-face{font-family:'Roc Grotesk';src:url('$path') format('$format');font-weight:$weight;font-style:normal;font-display:swap}";
+    }
+    if ($faces) echo '<style>'.implode("\n",$faces).'</style>';
+}

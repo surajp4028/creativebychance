@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/studio-defaults.php';
+require_once __DIR__.'/portfolio-import.php';
 
 // The initial hosting schema is also used to write portable MySQL snapshots.
 function studio_tables(bool $mysql): array {
@@ -36,7 +37,7 @@ function migrate_studio_baseline(PDO $db, bool $mysql): void {
 }
 function migrate_studio(PDO $db): void {
     // Append a new numbered, retryable step for each release that changes the schema.
-    $steps = [1=>'migrate_studio_baseline', 2=>'update_studio_contact'];
+    $steps = [1=>'migrate_studio_baseline', 2=>'update_studio_contact', 3=>'import_portfolio_boards'];
     $mysql = $db->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql';
     try {
         $applied = $db->query('SELECT version FROM cbc_schema_migrations')->fetchAll(PDO::FETCH_COLUMN);

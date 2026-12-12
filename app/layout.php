@@ -52,13 +52,13 @@ function page_start(array $s, string $title, string $description=''): void {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?=h($shareTitle)?>">
 <meta name="twitter:description" content="<?=h($shareDescription)?>"><meta name="twitter:image" content="<?=h($shareImage)?>"><meta name="twitter:image:alt" content="Creative by Chance studio logo">
 <?php if (request_path()==='/'): ?><link rel="preload" as="image" href="/assets/brand/mark.png" fetchpriority="high"><?php endif ?>
-<?php studio_favicons($s); ?>
+<?php studio_favicons($s); studio_font_faces(); ?>
 <style>
 .studio-splash[hidden]{display:none!important}
-.studio-splash{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#600ee4,#000229 72%);pointer-events:none;color:#eadcf6}
+.studio-splash{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#6356EE,#1D128D 72%);pointer-events:none;color:#e7e6fc}
 .studio-splash img{width:min(64vw,340px);height:64px;object-fit:contain}
 .studio-splash small{font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.studio-splash i{width:min(42vw,180px);height:2px;background:#5138ee;overflow:hidden}
+.studio-splash i{width:min(42vw,180px);height:2px;background:#6356EE;overflow:hidden}
 .studio-splash i::after{content:"";display:block;height:100%;background:#fff;transform-origin:left;animation:splash-line 1s ease-out both}
 .studio-splash.is-ready{animation:splash-exit .28s ease forwards}
 @keyframes splash-line{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
@@ -104,7 +104,7 @@ function cover_image(string $path,string $alt,string $sizes): void {
     static $dimensions;
     $dimensions ??= require ROOT.'/app/preview-sizes.php';
     $size=$dimensions[$path] ?? null;
-    ?><img loading="lazy" decoding="async" src="<?=h($path)?>" alt="<?=h($alt)?>"<?php if($size): ?> width="<?=$size[0]?>" height="<?=$size[1]?>" srcset="<?=h('/assets/previews/'.substr($path,8))?> 480w, <?=h($path)?> <?=$size[0]?>w" sizes="<?=h($sizes)?>"<?php endif ?>><?php
+    ?><img loading="lazy" decoding="async" src="<?=h($path)?>" alt="<?=h($alt)?>"<?php if($size): ?> width="<?=$size[0]?>" height="<?=$size[1]?>"<?php endif ?><?php if($size && $size[0]>480): ?> srcset="<?=h('/assets/previews/'.substr($path,8))?> 480w, <?=h($path)?> <?=$size[0]?>w" sizes="<?=h($sizes)?>"<?php endif ?>><?php
 }
 function missing_page(string $title): void { ?>
 <section class="missing-page"><div class="wrap"><div><div class="eyebrow">404</div><h1><?=h($title)?></h1><p>Find a service, artwork or tool in the studio index.</p><form class="index-input" role="search" action="/search"><input required maxlength="100" type="search" name="q" aria-label="Search the studio" placeholder="What were you looking for?"><button>Search</button></form><div class="actions"><a class="text-link" href="/work">Browse projects</a><a class="text-link" href="/services">Browse services</a></div></div><img src="/assets/work/form-and-frequency.webp" alt="Studio poster editions"></div></section>

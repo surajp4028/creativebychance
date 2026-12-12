@@ -11,3 +11,7 @@
 /database/*.sql
 /database/*.sql.gz
 /creative-by-chance-hosting*.zip
+
+# Locally supplied preview faces and privately licensed webfonts
+/public/assets/fonts/roc-demo/
+/public/assets/fonts/roc-grotesk/
