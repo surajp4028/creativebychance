@@ -26,7 +26,7 @@ function practice_picks(string $group,array $services,int $limit): array {
 }
 function creative_project(array $p): bool { return !in_array(strtolower(trim($p['category'])),['web','shopify','website','web design','web development'],true); }
 function studio_brand(array $s,string $key,bool $switchOnScroll=false): void { ?>
-<a class="brand" href="/" aria-label="<?=h($s['site_name'])?> home"><?php if ($switchOnScroll && !empty($s['logo_light'])): ?><img class="brand-on-paper" src="<?=h($s['logo_light'])?>" alt="<?=h($s['site_name'])?>"><?php endif ?><?php if ($s[$key]): ?><img class="brand-on-stage" src="<?=h($s[$key])?>" alt="<?=h($s['site_name'])?>"><?php else: ?><?=h($s['site_name'])?><?php endif ?></a>
+<a class="brand" href="/" aria-label="<?=h($s['site_name'])?> home"><?php if ($switchOnScroll && !empty($s['logo_light'])): ?><img class="brand-on-paper" src="<?=h($s['logo_light'])?>" alt=""><?php endif ?><?php if ($s[$key]): ?><img class="brand-on-stage" src="<?=h($s[$key])?>" alt="<?=h($s['site_name'])?>"><?php else: ?><span class="brand-on-stage"><?=h($s['site_name'])?></span><?php endif ?></a>
 <?php }
 function studio_header(array $s): void {
     $groups=studio_practices();
