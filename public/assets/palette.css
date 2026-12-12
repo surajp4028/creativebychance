@@ -1,0 +1,15 @@
+/* Sampled from the reference's rendered headings, white header, cards, CTA bands and footer. */
+:root {
+    --brand-action: #7a42f7;
+    --brand-heading: #7b42f7;
+    --brand-band: #7a41f8;
+    --brand-link: #6c35de;
+    --brand-hover: #600ee4;
+    --brand-ink: #000229;
+    --brand-copy: #5f6368;
+    --brand-card: #e8dcfd;
+    --brand-wash: #f7f9fb;
+    --brand-paper: #fff;
+    --brand-footer: #000;
+    --brand-line: #e5e5e5;
+}

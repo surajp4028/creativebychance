@@ -13,3 +13,10 @@
 aside {background:#000229}aside nav a[aria-current],aside nav a:hover,.primary {background:#600ee4}
 .primary:hover {background:#5138ee}.sheet,.records,.media-grid article,.stats a {border-radius:16px}
 .admin-feature {border-radius:19px;background:linear-gradient(100deg,#000229 0%,#5138eec9 50%,transparent),url(agency-hero.webp) center/cover}
+
+:root {--accent:var(--brand-action);--line:var(--brand-line);--sub:var(--brand-copy);color:var(--brand-ink);background:var(--brand-wash)}
+.shell>aside {background:var(--brand-ink)}
+.panel h1,.login-card h1 {color:var(--brand-heading)}
+aside nav a[aria-current=page],.primary,.admin-finder button {background:var(--brand-action);color:white}
+.primary:hover,.admin-finder button:hover {background:var(--brand-hover)}
+.stats a {background:var(--brand-card);border-color:var(--brand-card)}

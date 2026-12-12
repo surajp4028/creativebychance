@@ -25,8 +25,8 @@ function practice_picks(string $group,array $services,int $limit): array {
     return array_slice(array_values($byId),0,$limit);
 }
 function creative_project(array $p): bool { return !in_array(strtolower(trim($p['category'])),['web','shopify','website','web design','web development'],true); }
-function studio_brand(array $s,string $key): void { ?>
-<a class="brand" href="/" aria-label="<?=h($s['site_name'])?> home"><?php if ($s[$key]): ?><img src="<?=h($s[$key])?>" alt="<?=h($s['site_name'])?>"><?php else: ?><?=h($s['site_name'])?><?php endif ?></a>
+function studio_brand(array $s,string $key,bool $switchOnScroll=false): void { ?>
+<a class="brand" href="/" aria-label="<?=h($s['site_name'])?> home"><?php if ($switchOnScroll && !empty($s['logo_light'])): ?><img class="brand-on-paper" src="<?=h($s['logo_light'])?>" alt="<?=h($s['site_name'])?>"><?php endif ?><?php if ($s[$key]): ?><img class="brand-on-stage" src="<?=h($s[$key])?>" alt="<?=h($s['site_name'])?>"><?php else: ?><?=h($s['site_name'])?><?php endif ?></a>
 <?php }
 function studio_header(array $s): void {
     $groups=studio_practices();
@@ -44,7 +44,7 @@ function studio_header(array $s): void {
 <a href="/motion" aria-label="Studio films"><?=icon('play')?></a></nav>
 <?php if ($dial): ?><a class="studio-number" href="tel:<?=h($dial)?>">Speak to the studio <strong><?=h($phone)?></strong></a><?php else: ?><a class="studio-number" href="/contact">Speak to the studio <?=icon('arrow-up-right')?></a><?php endif ?></div></div>
 <header class="studio-mast"><div class="reading-progress" aria-hidden="true"></div><div class="nav-dock"><span class="nav-glider" aria-hidden="true"></span>
-<?php studio_brand($s,'logo_dark'); ?>
+<?php studio_brand($s,'logo_dark',true); ?>
 <div class="drawer-shade" hidden></div><nav class="dock-navigation" id="studio-nav" aria-label="Main navigation">
 <div class="drawer-head"><?php studio_brand($s,'logo_dark'); ?><button class="drawer-close" type="button" aria-label="Close navigation"><i aria-hidden="true"></i></button></div>
 <a class="dock-direct nav-home" href="/">Home</a>

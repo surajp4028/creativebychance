@@ -65,7 +65,7 @@ function page_start(array $s, string $title, string $description=''): void {
 @keyframes splash-exit{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.studio-splash{display:none!important}}
 </style>
-<link rel="stylesheet" href="<?=h(layout_asset('site.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('agency.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('graphic.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('cinema.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('studio-theme.css'))?>"><script src="<?=h(layout_asset('graphic.js'))?>" defer></script><script src="<?=h(layout_asset('site.js'))?>" defer></script></head><body>
+<link rel="stylesheet" href="<?=h(layout_asset('palette.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('site.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('agency.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('graphic.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('cinema.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('studio-theme.css'))?>"><script src="<?=h(layout_asset('graphic.js'))?>" defer></script><script src="<?=h(layout_asset('site.js'))?>" defer></script></head><body>
 <div class="studio-splash" hidden aria-hidden="true"><img src="<?=h($s['logo_dark'] ?: '/assets/brand/logo-white.png')?>" alt=""><i></i><small>Loading studio</small></div>
 <script>
 (() => {
