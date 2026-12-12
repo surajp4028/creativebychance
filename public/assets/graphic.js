@@ -370,6 +370,7 @@
         remove.hidden=false;
         remove.addEventListener('click',()=>{
             remove.closest('.reference-card').remove();
+            document.querySelector('[data-project-reference-art]')?.remove();
             const url = new URL(location.href);
             url.searchParams.delete('project');
             history.replaceState(null,'',url);

@@ -48,7 +48,7 @@ function form_action(string $action,int $id=0): void { echo csrf_input(); ?>
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <?php studio_favicons($s); studio_font_faces(); ?><title><?=h($sections[$section])?> · Studio admin</title><link rel="stylesheet" href="/assets/palette.css?v=<?=filemtime(PUBLIC_ROOT.'/assets/palette.css')?>"><link rel="stylesheet" href="/assets/admin.css?v=<?=filemtime(PUBLIC_ROOT.'/assets/admin.css')?>"></head><body>
-<?php if (!$authed): ?><main class="auth"><div class="login-card"><span class="kicker">Studio admin</span><h1><?=$setup?'Set up your studio':'Welcome back.'?></h1>
+<?php if (!$authed): ?><main class="auth"><div class="login-card"><?php if (!empty($s['logo_light'])): ?><img class="admin-wordmark" src="<?=h($s['logo_light'])?>" alt="<?=h($s['site_name'])?>"><?php endif ?><span class="kicker">Studio admin</span><h1><?=$setup?'Set up your studio':'Welcome back.'?></h1>
 <?php if (!$admin && !$setup): ?><p>Open the admin on localhost to create the first account.</p><?php else: ?>
 <p><?=$setup?'Choose your username and password to manage the studio.':'Sign in to manage your portfolio and enquiries.'?></p>
 <?php if ($error): ?><p class="alert" role="alert"><?=h($error)?></p><?php endif ?>

@@ -15,7 +15,7 @@ $studioIdentity = static fn($project) => in_array($project['image'], [
     '/assets/work/studio-identity.webp', '/assets/work/studio-presentation.webp'
 ], true);
 $creative = array_merge(array_filter($creative, static fn($p) => !$studioIdentity($p)), array_filter($creative, $studioIdentity));
-$heroArt = array_slice(array_filter(array_column($creative, 'image')), 0, 3);
+$heroArt = array_slice(array_filter($creative, static fn($p) => !empty($p['image'])), 0, 3);
 $byTitle = array_column($services,null,'title');
 $skills = require ROOT . '/app/studio-tools.php';
 $quotes = collection('testimonials');
@@ -32,8 +32,11 @@ page_start($s,'Brand, digital & production agency'); ?>
 <h1 id="cinema-title">Graphic design.<br>For brands in print and on screen.</h1>
 <p>Brand identities, campaigns and moving images from Creative by Chance.<br>One studio, from the first sketch to the final frame.</p>
 <form class="hero-enquiry" method="post" action="/contact#contact"><?=csrf_input()?><input type="hidden" name="intent" value="prepare-brief"><input type="email" aria-label="Your email address" name="email" placeholder="Your email address" maxlength="254" autocomplete="email" required><button type="submit">Let’s talk <?=icon('arrow-right')?></button></form>
-<div class="hero-jumps"><a class="hero-portfolio" href="<?=$creative?'#work':'/work'?>"><?php if ($heroArt): ?><span class="work-peek" aria-hidden="true"><?php foreach ($heroArt as $image) cover_image($image,'','34px'); ?></span><?php endif ?>Explore design work <?=icon('arrow-down')?></a><?php if ($quotes): ?><a href="#reviews">Reviews <?=icon('arrow-down')?></a><?php endif ?></div>
-</div></div></section>
+<div class="hero-jumps"><a class="hero-portfolio" href="<?=$creative?'#work':'/work'?>">Explore design work <?=icon('arrow-down')?></a><?php if ($quotes): ?><a href="#reviews">Reviews <?=icon('arrow-down')?></a><?php endif ?></div>
+</div></div>
+<?php if ($heroArt): ?><nav class="hero-contact-sheet wrap" aria-label="Featured projects">
+<?php foreach ($heroArt as $piece) artwork_link($piece['image'],$piece['title'],$piece['category'],entry_url($piece,'projects'),'(max-width:680px) 75vw, 27vw'); ?>
+</nav><?php endif ?></section>
 <div class="brief-strip"><nav class="wrap" aria-label="Popular design services"><strong>Design services</strong><?php foreach(['Display ad banners'=>'Banners','Instagram feed posts'=>'Social posts','Carousel posts'=>'Carousels','Flex banners & hoardings'=>'Flex & hoardings','Reels & short-form edits'=>'Reel editing','Logo design'=>'Logos'] as $title=>$label): if(isset($byTitle[$title])): ?><a href="<?=entry_url($byTitle[$title],'services')?>"><?=h($label)?></a><?php endif;endforeach ?><a class="brief-tools" href="#tools">Studio toolkit <?=icon('arrow-down')?></a></nav></div>
 <?php exhibition($creative,$s); ?>
 <section class="film-exhibit" aria-label="Studio films"><figure class="hero-film-card"><div class="cinema-stage"><video id="hero-film" aria-label="Studio film preview" muted loop playsinline preload="none" poster="/assets/agency-hero.webp" data-src="/assets/films/identity-in-light.mp4"></video></div>

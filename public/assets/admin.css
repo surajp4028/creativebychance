@@ -20,3 +20,8 @@ aside {background:#1D128D}aside nav a[aria-current],aside nav a:hover,.primary {
 aside nav a[aria-current=page],.primary,.admin-finder button {background:var(--brand-action);color:white}
 .primary:hover,.admin-finder button:hover {background:var(--brand-hover)}
 .stats a {background:var(--brand-card);border-color:var(--brand-card)}
+
+.admin-wordmark {display:block;width:min(175px,70%);height:40px;object-fit:contain;object-position:left center;margin-bottom:26px}
+.login-card,.panel .sheet,.media-grid article {border:1px solid var(--brand-line);box-shadow:0 10px 35px -28px var(--brand-purple)}
+.stats a {background:var(--brand-paper);border:1px solid var(--brand-line);border-top:3px solid var(--brand-violet)}
+.login-card input:focus,.sheet :is(input,select,textarea):focus {outline:2px solid var(--brand-violet);outline-offset:2px}

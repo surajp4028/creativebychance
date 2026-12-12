@@ -110,9 +110,17 @@ function missing_page(string $title): void { ?>
 <section class="missing-page"><div class="wrap"><div><div class="eyebrow">404</div><h1><?=h($title)?></h1><p>Find a service, artwork or tool in the studio index.</p><form class="index-input" role="search" action="/search"><input required maxlength="100" type="search" name="q" aria-label="Search the studio" placeholder="What were you looking for?"><button>Search</button></form><div class="actions"><a class="text-link" href="/work">Browse projects</a><a class="text-link" href="/services">Browse services</a></div></div><img src="/assets/work/form-and-frequency.webp" alt="Studio poster editions"></div></section>
 <?php }
 function project_card(array $p): void { ?>
-<a class="work-card" href="<?=entry_url($p,'projects')?>"><div class="work-image"><?php cover_image($p['image'],$p['title'].' project preview','(max-width:650px) 91vw, (max-width:900px) 45vw, 30vw'); ?></div><div class="work-caption"><div><span class="meta"><?=h($p['category'])?><?=studio_study($p)?' · Studio study':''?></span><h3><?=h($p['title'])?></h3></div><span class="open-icon"><?=icon('enlarge')?></span></div></a>
+<a class="work-card" href="<?=entry_url($p,'projects')?>"><div class="work-image"><?php cover_image($p['image'],$p['title'].' project preview','(max-width:650px) 91vw, (max-width:900px) 45vw, 30vw'); ?></div><div class="work-caption"><div><span class="meta"><?=h($p['category'])?><?=studio_study($p)?' · Studio study':''?></span><h3><?=h($p['title'])?></h3></div><span class="open-icon"><?=icon('arrow-up-right')?></span></div></a>
 <?php }
 function practice_art(string $practice): string {
     $names=['Brand & design'=>'identity','Print & packaging'=>'print','Web experiences'=>'web','Commerce'=>'commerce','Social & content'=>'social','Motion & film'=>'motion','Digital growth'=>'growth'];
     return '/assets/art/' . ($names[$practice] ?? 'identity') . '.webp';
 }
+
+/** A linked artwork with its caption and destination kept together at every viewport. */
+function artwork_link(string $image, string $title, string $label, string $href, string $sizes): void { ?>
+<a class="artwork-link" href="<?=h($href)?>">
+    <div class="artwork-window"><?php cover_image($image,'',$sizes); ?></div>
+    <div class="artwork-label"><div><small><?=h($label)?></small><strong><?=h($title)?></strong></div><?=icon('arrow-up-right')?></div>
+</a>
+<?php }

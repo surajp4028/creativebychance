@@ -2,8 +2,8 @@
 require_once __DIR__ . '/../app/bootstrap.php';
 require ROOT . '/app/layout.php';
 $s=settings();page_start($s,'Design lab'); ?>
-<main id="main"><section class="inside-intro illustrated-intro intro-lab"><div class="wrap"><div class="eyebrow"><?=icon('pen')?> Design lab</div><h1>Type <em>in play.</em></h1><p>Explore the studio’s poster series, then set your own title and download the finished composition.</p></div></section>
-<section class="section wrap lab-grid"><div class="lab-sheet"><canvas data-brand="<?=h($s['site_name'])?>" id="poster-canvas" width="1080" height="1440" aria-label="Live typographic poster preview">Poster preview</canvas></div>
+<main id="main"><section class="inside-intro editorial-intro intro-lab"><div class="wrap"><div><div class="eyebrow"><?=icon('pen')?> Design lab</div><h1>Type <em>in play.</em></h1><p>Explore the studio’s poster series, then set your own title and download the finished composition.</p></div><?php artwork_link('/assets/work/form-and-frequency.webp','Create your own edition','Poster workshop','#workshop','(max-width:760px) 84vw, 40vw'); ?></div></section>
+<section id="workshop" class="section wrap lab-grid"><div class="lab-sheet"><canvas data-brand="<?=h($s['site_name'])?>" id="poster-canvas" width="1080" height="1440" aria-label="Live typographic poster preview">Poster preview</canvas></div>
 <form class="lab-controls" id="poster-form"><div class="eyebrow"><?=icon('grid')?> Poster workshop</div><h2>Your <em>edition.</em></h2><label>Art direction<select id="edition"><option value="fold">Fold Form</option><option value="after">After Image</option><option value="flux">In Motion</option></select></label>
 <label>First line<input id="line-one" maxlength="18" value="FOLD" required></label><label>Second line<input id="line-two" maxlength="18" value="FORM" required></label>
 <label>Image scale<input type="range" id="image-scale" min="100" max="150" value="100"></label><button class="button primary" id="export-poster" type="button">Download poster PNG</button><small>1080 × 1440 pixels</small><p id="poster-status" role="status"></p></form>
