@@ -51,21 +51,21 @@ function page_start(array $s, string $title, string $description=''): void {
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Creative by Chance studio logo">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?=h($shareTitle)?>">
 <meta name="twitter:description" content="<?=h($shareDescription)?>"><meta name="twitter:image" content="<?=h($shareImage)?>"><meta name="twitter:image:alt" content="Creative by Chance studio logo">
-<?php if (request_path()==='/'): ?><link rel="preload" as="image" href="/assets/agency-hero.webp" fetchpriority="high"><?php endif ?>
+<?php if (request_path()==='/'): ?><link rel="preload" as="image" href="/assets/brand/mark.png" fetchpriority="high"><?php endif ?>
 <?php studio_favicons($s); ?>
 <style>
 .studio-splash[hidden]{display:none!important}
-.studio-splash{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#38244c,#16101e 72%);pointer-events:none;color:#eadcf6}
+.studio-splash{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#600ee4,#000229 72%);pointer-events:none;color:#eadcf6}
 .studio-splash img{width:min(64vw,340px);height:64px;object-fit:contain}
 .studio-splash small{font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.studio-splash i{width:min(42vw,180px);height:2px;background:#634e74;overflow:hidden}
-.studio-splash i::after{content:"";display:block;height:100%;background:#e5caff;transform-origin:left;animation:splash-line 1s ease-out both}
+.studio-splash i{width:min(42vw,180px);height:2px;background:#5138ee;overflow:hidden}
+.studio-splash i::after{content:"";display:block;height:100%;background:#fff;transform-origin:left;animation:splash-line 1s ease-out both}
 .studio-splash.is-ready{animation:splash-exit .28s ease forwards}
 @keyframes splash-line{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
 @keyframes splash-exit{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.studio-splash{display:none!important}}
 </style>
-<link rel="stylesheet" href="<?=h(layout_asset('site.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('agency.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('graphic.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('cinema.css'))?>"><script src="<?=h(layout_asset('graphic.js'))?>" defer></script><script src="<?=h(layout_asset('site.js'))?>" defer></script></head><body>
+<link rel="stylesheet" href="<?=h(layout_asset('site.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('agency.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('graphic.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('cinema.css'))?>"><link rel="stylesheet" href="<?=h(layout_asset('studio-theme.css'))?>"><script src="<?=h(layout_asset('graphic.js'))?>" defer></script><script src="<?=h(layout_asset('site.js'))?>" defer></script></head><body>
 <div class="studio-splash" hidden aria-hidden="true"><img src="<?=h($s['logo_dark'] ?: '/assets/brand/logo-white.png')?>" alt=""><i></i><small>Loading studio</small></div>
 <script>
 (() => {
@@ -89,7 +89,7 @@ function page_end(array $s): void {
     $publicOrigin = getenv('CBC_SITE_URL');
     if (!$wa && $publicOrigin) $message .= ' '.rtrim($publicOrigin,'/').'/';
     $label = $wa ? 'Chat with the studio on WhatsApp' : 'Share the studio on WhatsApp'; ?>
-<a class="wa-float" href="https://wa.me/<?=h($wa)?>?text=<?=rawurlencode($message)?>" target="_blank" rel="noopener" aria-label="<?=h($label)?>"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.6 8.6 0 0 1-12.8 7.5l-4.3 1.2 1.2-4.2a8.6 8.6 0 1 1 15.9-4.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.3 7.2c.3-.3.9-.3 1.1.1l1 2c.2.3-.1.7-.6 1.2.6 1.4 1.7 2.4 3.2 3 .4-.5.8-1.2 1.3-1l1.8.9c.4.2.4.6.2 1-.5 1.2-1.6 1.7-3 1.3-2.9-.9-5.6-3.4-6.4-6.1-.3-1 0-1.8 1.4-2.4Z" fill="currentColor"/></svg><span><?=h($label)?></span></a>
+<a class="wa-float" href="https://wa.me/<?=h($wa)?>?text=<?=rawurlencode($message)?>" target="_blank" rel="noopener" aria-label="<?=h($label)?>"><?=icon('whatsapp')?><span><?=h($label)?></span></a>
 </body></html>
 <?php }
 function behance_gallery(string $url): bool {

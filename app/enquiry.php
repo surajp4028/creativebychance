@@ -2,6 +2,14 @@
 $error = ''; $success = $_SERVER['REQUEST_METHOD'] !== 'POST' && !empty($_SESSION['enquiry_sent']); unset($_SESSION['enquiry_sent']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
+    if (($_POST['intent'] ?? '') === 'prepare-brief') {
+        $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
+        if (strlen($email) > 254 || !filter_var($email,FILTER_VALIDATE_EMAIL)) {
+            $email = '';
+            $error = 'Please enter a valid email address.';
+        }
+        return;
+    }
     try {
         $name = field('name',120); $email=field('email',254); $service=field('service',200,false); $message=field('message',4000);
         if (!filter_var($email,FILTER_VALIDATE_EMAIL)) throw new DomainException('Please enter a valid email address.');

@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../app/bootstrap.php';
 require ROOT . '/app/layout.php';
 $s=settings();page_start($s,'Design lab'); ?>
-<main id="main"><section class="inside-intro"><div class="wrap"><div class="eyebrow"><?=icon('pen')?> Design lab</div><h1>Type <em>in play.</em></h1><p>Explore the studio’s poster series, then set your own title and download the finished composition.</p></div></section>
+<main id="main"><section class="inside-intro illustrated-intro intro-lab"><div class="wrap"><div class="eyebrow"><?=icon('pen')?> Design lab</div><h1>Type <em>in play.</em></h1><p>Explore the studio’s poster series, then set your own title and download the finished composition.</p></div></section>
 <section class="section wrap lab-grid"><div class="lab-sheet"><canvas data-brand="<?=h($s['site_name'])?>" id="poster-canvas" width="1080" height="1440" aria-label="Live typographic poster preview">Poster preview</canvas></div>
 <form class="lab-controls" id="poster-form"><div class="eyebrow"><?=icon('grid')?> Poster workshop</div><h2>Your <em>edition.</em></h2><label>Art direction<select id="edition"><option value="fold">Fold Form</option><option value="after">After Image</option><option value="flux">In Motion</option></select></label>
 <label>First line<input id="line-one" maxlength="18" value="FOLD" required></label><label>Second line<input id="line-two" maxlength="18" value="FORM" required></label>

@@ -212,7 +212,7 @@
             film.dataset.src = button.dataset.film;
             film.load();
             choices.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-            film.closest('.cinema-hero').classList.toggle('alternate-film', button !== choices[0]);
+            document.getElementById('film-title').textContent = button.dataset.title;
             syncFilm();
         }));
         film.addEventListener('play', syncButton);

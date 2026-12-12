@@ -47,7 +47,7 @@ function form_action(string $action,int $id=0): void { echo csrf_input(); ?>
 <?php }
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<?php studio_favicons($s); ?><title><?=h($sections[$section])?> · Studio admin</title><link rel="stylesheet" href="/assets/admin.css"></head><body>
+<?php studio_favicons($s); ?><title><?=h($sections[$section])?> · Studio admin</title><link rel="stylesheet" href="/assets/admin.css?v=<?=filemtime(PUBLIC_ROOT.'/assets/admin.css')?>"></head><body>
 <?php if (!$authed): ?><main class="auth"><div class="login-card"><span class="kicker">Studio admin</span><h1><?=$setup?'Set up your studio':'Welcome back.'?></h1>
 <?php if (!$admin && !$setup): ?><p>Open the admin on localhost to create the first account.</p><?php else: ?>
 <p><?=$setup?'Choose your username and password to manage the studio.':'Sign in to manage your portfolio and enquiries.'?></p>

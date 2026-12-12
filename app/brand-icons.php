@@ -22,6 +22,8 @@ function icon(string $name): string {
         'play'=>'<path d="m8 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
         'spark'=>'<path d="M12 1c1.4 7.1 3.8 9.5 11 11-7.2 1.5-9.6 3.9-11 11C10.5 15.9 8.1 13.5 1 12 8.1 10.5 10.5 8.1 12 1Z" fill="currentColor" stroke="none"/>',
         'grid'=>'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        'mail'=>'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
+        'whatsapp'=>'<path d="M20.5 11.7a8.6 8.6 0 0 1-12.8 7.5l-4.3 1.2 1.2-4.2a8.6 8.6 0 1 1 15.9-4.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.3 7.2c.3-.3.9-.3 1.1.1l1 2c.2.3-.1.7-.6 1.2.6 1.4 1.7 2.4 3.2 3 .4-.5.8-1.2 1.3-1l1.8.9c.4.2.4.6.2 1-.5 1.2-1.6 1.7-3 1.3-2.9-.9-5.6-3.4-6.4-6.1-.3-1 0-1.8 1.4-2.4Z" fill="currentColor"/>',
         'chat'=>'<path d="M4 4h16v12H9l-5 4z"/>',
         'pen'=>'<path d="m3 21 3-8L16 3l5 5-10 10-8 3Zm3-8 5 5M14 5l5 5"/>',
         'print'=>'<path d="M7 8V3h10v5M7 17H3V9h18v8h-4"/><path d="M7 14h10v7H7z"/>',
