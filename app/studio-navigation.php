@@ -38,10 +38,10 @@ function studio_header(array $s): void {
     }
     $whatsapp = preg_replace('/\D/','',$s['whatsapp'] ?? '');
 ?>
-<div class="studio-topline"><div class="topline-inner"><nav aria-label="Studio channels">
+<div class="studio-topline"><div class="topline-inner"><?php if ($whatsapp || $s['email']): ?><nav aria-label="Studio channels">
 <?php if ($whatsapp): ?><a href="https://wa.me/<?=h($whatsapp)?>" aria-label="WhatsApp the studio"><?=icon('whatsapp')?></a><?php endif ?>
 <?php if ($s['email']): ?><a href="mailto:<?=h($s['email'])?>" aria-label="Email the studio"><?=icon('mail')?></a><?php endif ?>
-<a href="/motion" aria-label="Studio films"><?=icon('play')?></a></nav>
+</nav><?php endif ?>
 <?php if ($dial): ?><a class="studio-number" href="tel:<?=h($dial)?>">Speak to the studio <strong><?=h($phone)?></strong></a><?php else: ?><a class="studio-number" href="/contact">Speak to the studio <?=icon('arrow-up-right')?></a><?php endif ?></div></div>
 <header class="studio-mast"><div class="reading-progress" aria-hidden="true"></div><div class="nav-dock"><span class="nav-glider" aria-hidden="true"></span>
 <?php studio_brand($s,'logo_dark',true); ?>
