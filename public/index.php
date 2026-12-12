@@ -10,6 +10,12 @@ $services = collection('services');
 $practices = group_services($services);
 $projects = collection('projects');
 $creative = array_values(array_filter($projects,'creative_project'));
+// Keep the studio's own identity together after the campaign and print work.
+$studioIdentity = static fn($project) => in_array($project['image'], [
+    '/assets/work/studio-identity.webp', '/assets/work/studio-presentation.webp'
+], true);
+$creative = array_merge(array_filter($creative, static fn($p) => !$studioIdentity($p)), array_filter($creative, $studioIdentity));
+$heroArt = array_slice(array_filter(array_column($creative, 'image')), 0, 3);
 $byTitle = array_column($services,null,'title');
 $skills = require ROOT . '/app/studio-tools.php';
 $quotes = collection('testimonials');
@@ -26,14 +32,14 @@ page_start($s,'Brand, digital & production agency'); ?>
 <h1 id="cinema-title">Graphic design.<br>For brands in print and on screen.</h1>
 <p>Brand identities, campaigns and moving images from Creative by Chance.<br>One studio, from the first sketch to the final frame.</p>
 <form class="hero-enquiry" method="post" action="/contact#contact"><?=csrf_input()?><input type="hidden" name="intent" value="prepare-brief"><input type="email" aria-label="Your email address" name="email" placeholder="Your email address" maxlength="254" autocomplete="email" required><button type="submit">Let’s talk <?=icon('arrow-right')?></button></form>
-<div class="hero-jumps"><a href="#work">Explore design work <?=icon('arrow-down')?></a><?php if ($quotes): ?><a href="#reviews">Reviews <?=icon('arrow-down')?></a><?php endif ?></div>
+<div class="hero-jumps"><a class="hero-portfolio" href="<?=$creative?'#work':'/work'?>"><?php if ($heroArt): ?><span class="work-peek" aria-hidden="true"><?php foreach ($heroArt as $image) cover_image($image,'','34px'); ?></span><?php endif ?>Explore design work <?=icon('arrow-down')?></a><?php if ($quotes): ?><a href="#reviews">Reviews <?=icon('arrow-down')?></a><?php endif ?></div>
 </div></div></section>
+<div class="brief-strip"><nav class="wrap" aria-label="Popular design services"><strong>Design services</strong><?php foreach(['Display ad banners'=>'Banners','Instagram feed posts'=>'Social posts','Carousel posts'=>'Carousels','Flex banners & hoardings'=>'Flex & hoardings','Reels & short-form edits'=>'Reel editing','Logo design'=>'Logos'] as $title=>$label): if(isset($byTitle[$title])): ?><a href="<?=entry_url($byTitle[$title],'services')?>"><?=h($label)?></a><?php endif;endforeach ?><a class="brief-tools" href="#tools">Studio toolkit <?=icon('arrow-down')?></a></nav></div>
+<?php exhibition($creative,$s); ?>
 <section class="film-exhibit" aria-label="Studio films"><figure class="hero-film-card"><div class="cinema-stage"><video id="hero-film" aria-label="Studio film preview" muted loop playsinline preload="none" poster="/assets/agency-hero.webp" data-src="/assets/films/identity-in-light.mp4"></video></div>
 <figcaption class="film-console"><div><span class="film-signal" aria-hidden="true"></span><strong id="film-title">Identity in Light</strong></div><div class="film-choices" role="group" aria-label="Select a hero film">
 <?php foreach ([['Identity in Light','identity-in-light','/assets/agency-hero.webp'],['Paper in Motion','paper-in-motion','/assets/films/paper-in-motion.webp'],['Printed Matter','printed-matter','/assets/films/printed-matter.webp']] as $i=>[$title,$slug,$poster]): ?><button type="button" data-title="<?=h($title)?>" data-film="/assets/films/<?=h($slug)?>.mp4" data-poster="<?=h($poster)?>" aria-pressed="<?=$i===0?'true':'false'?>"><?=h($title)?></button><?php endforeach ?>
 </div><button id="film-toggle" type="button" aria-label="Play artwork animation">Play</button></figcaption></figure></section>
-<div class="brief-strip"><nav class="wrap" aria-label="Popular design services"><strong>Design services</strong><?php foreach(['Display ad banners'=>'Banners','Instagram feed posts'=>'Social posts','Carousel posts'=>'Carousels','Flex banners & hoardings'=>'Flex & hoardings','Reels & short-form edits'=>'Reel editing','Logo design'=>'Logos'] as $title=>$label): if(isset($byTitle[$title])): ?><a href="<?=entry_url($byTitle[$title],'services')?>"><?=h($label)?></a><?php endif;endforeach ?><a class="brief-tools" href="#tools">Studio toolkit <?=icon('arrow-down')?></a></nav></div>
-<?php exhibition($creative,$s); ?>
 <?php if ($quotes) studio_marquee(array_values($clientQuotes ?: $quotes), $clientQuotes ? 'Client testimonials' : 'Sample testimonials'); ?>
 <?php tool_library($byTitle); ?>
 <?php if ($practices): ?><section id="services" class="practice-section"><div class="wrap"><div class="eyebrow"><?=icon('spark')?> Capabilities</div><div class="section-line"><h2>What we <em>do.</em></h2><a class="outline" href="/services">All services <span><?=count($services)?></span></a></div>

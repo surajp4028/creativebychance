@@ -453,3 +453,67 @@ if (wall) {
     else window.addEventListener('resize',schedule);
     updateControls();
 }
+
+const wallViewer = wall?.querySelector('.wall-viewer');
+if (wallViewer && typeof wallViewer.showModal === 'function') {
+    const artworkLinks = [...wall.querySelectorAll('[data-preview-src]')];
+    const preview = wallViewer.querySelector('.wall-view-stage img');
+    const unavailable = wallViewer.querySelector('.wall-view-stage p');
+    const arrows = [...wallViewer.querySelectorAll('[data-view-step]')];
+    let selection = [];
+    let position = 0;
+    let touchStart = null;
+
+    function showArtwork(index) {
+        position = (index + selection.length) % selection.length;
+        const link = selection[position];
+        const card = link.closest('.wall-piece');
+        const title = card.querySelector('h3').textContent;
+        wallViewer.querySelector('#wall-view-title').textContent = title;
+        wallViewer.querySelector('.wall-view-category').textContent = card.querySelector('small').textContent;
+        wallViewer.querySelector('.wall-view-count').textContent = (position + 1) + ' / ' + selection.length;
+        wallViewer.querySelector('[data-view-project]').href = link.href;
+        wallViewer.querySelector('[data-view-brief]').href = link.dataset.brief;
+        arrows.forEach(button => button.hidden = selection.length < 2);
+        preview.hidden = false;
+        unavailable.hidden = true;
+        preview.alt = title;
+        preview.src = link.dataset.previewSrc;
+    }
+
+    preview.addEventListener('error', () => {
+        preview.hidden = true;
+        unavailable.hidden = false;
+    });
+    artworkLinks.forEach(link => {
+        link.querySelector('.wall-preview-tag').hidden = false;
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.setAttribute('aria-label', 'Preview ' + link.querySelector('img').alt);
+        link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            selection = artworkLinks.filter(item => !item.closest('.wall-piece').hidden);
+            showArtwork(selection.indexOf(link));
+            wallViewer.showModal();
+        });
+    });
+    arrows.forEach(button => button.addEventListener('click', () => showArtwork(position + Number(button.dataset.viewStep))));
+    wallViewer.querySelector('[data-view-close]').addEventListener('click', () => wallViewer.close());
+    wallViewer.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || selection.length < 2) return;
+        event.preventDefault();
+        showArtwork(position + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    const stage = preview.parentElement;
+    stage.addEventListener('touchstart', event => {
+        touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    stage.addEventListener('touchcancel', () => { touchStart = null; });
+    stage.addEventListener('touchend', event => {
+        if (!touchStart || selection.length < 2) return;
+        const dx = event.changedTouches[0].clientX - touchStart.clientX;
+        const dy = event.changedTouches[0].clientY - touchStart.clientY;
+        touchStart = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) showArtwork(position + (dx < 0 ? 1 : -1));
+    }, {passive:true});
+}
